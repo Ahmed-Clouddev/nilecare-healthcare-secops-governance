@@ -1,0 +1,10 @@
+# Office lock files and local junk
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc

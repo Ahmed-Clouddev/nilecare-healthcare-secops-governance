@@ -1,0 +1,3178 @@
+{
+  "project": "NileCare Clinics - Stage 4 access tests",
+  "engine": "_build/access_engine.py",
+  "simulated": true,
+  "note": "Decisions come from our own mock engine (AS-13). Times are simulated. This proves the decision logic, not the behaviour of MediCore or LabLink.",
+  "harness_python": "3.12.3",
+  "requests_digest": "1de6acc16d8cce0f",
+  "runs": [
+    {
+      "key": "baseline",
+      "label": "Baseline run: NileCare as it is before any control is installed",
+      "clock": "2026-11-17T09:15:00+02:00",
+      "profile": {
+        "key": "baseline",
+        "label": "NileCare as it is, November 2026 (shared login, flat network, weekly USB copy)",
+        "named_accounts": false,
+        "mfa_required": false,
+        "least_privilege": false,
+        "clinic_scope": false,
+        "guest_isolation": false,
+        "open_share": true,
+        "two_person_restore": false,
+        "snapshot_hours": 168,
+        "rule_version": "1.0"
+      },
+      "cases": [
+        {
+          "test": "AT-01",
+          "case": "1a",
+          "request": {
+            "case": "1a",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S4",
+            "action": "write",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 168h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 168,
+              "rpo_warning": "recovery point 168h exceeds the 24h target in BK-03"
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S4 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "skipped",
+                "detail": "baseline: guests and staff share one network and one key"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 168h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": false,
+          "detail": "expected DENY, engine said ALLOW"
+        },
+        {
+          "test": "AT-01",
+          "case": "1b",
+          "request": {
+            "case": "1b",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 168h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 168,
+              "rpo_warning": "recovery point 168h exceeds the 24h target in BK-03"
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "skipped",
+                "detail": "baseline: MFA is licensed but switched off"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "skipped",
+                "detail": "baseline: guests and staff share one network and one key"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 168h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-02",
+          "case": "2a",
+          "request": {
+            "case": "2a",
+            "actor": "P-REC2",
+            "account": "frontdesk",
+            "role": "ROL-REC",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 168h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 168,
+              "rpo_warning": "recovery point 168h exceeds the 24h target in BK-03"
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "skipped",
+                "detail": "baseline: MFA is licensed but switched off"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "skipped",
+                "detail": "baseline: guests and staff share one network and one key"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 168h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": false,
+          "detail": "expected DENY, engine said ALLOW"
+        },
+        {
+          "test": "AT-02",
+          "case": "2b",
+          "request": {
+            "case": "2b",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 168h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 168,
+              "rpo_warning": "recovery point 168h exceeds the 24h target in BK-03"
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "skipped",
+                "detail": "baseline: MFA is licensed but switched off"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "skipped",
+                "detail": "baseline: guests and staff share one network and one key"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 168h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-03",
+          "case": "3a",
+          "request": {
+            "case": "3a",
+            "actor": "P-MED1",
+            "account": "acct-med1",
+            "role": "ROL-MED",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": false,
+            "relationship": true,
+            "mfa": false,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 168h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 168,
+              "rpo_warning": "recovery point 168h exceeds the 24h target in BK-03"
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "skipped",
+                "detail": "baseline: MFA is licensed but switched off"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "pass",
+                "detail": "assignment or care relationship present"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "skipped",
+                "detail": "baseline: guests and staff share one network and one key"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 168h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": false,
+          "detail": "expected DENY, engine said ALLOW"
+        },
+        {
+          "test": "AT-03",
+          "case": "3b",
+          "request": {
+            "case": "3b",
+            "actor": "P-MED1",
+            "account": "acct-med1",
+            "role": "ROL-MED",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": false,
+            "relationship": true,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 168h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 168,
+              "rpo_warning": "recovery point 168h exceeds the 24h target in BK-03"
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "skipped",
+                "detail": "baseline: MFA is licensed but switched off"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "pass",
+                "detail": "assignment or care relationship present"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "skipped",
+                "detail": "baseline: guests and staff share one network and one key"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 168h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-04",
+          "case": "4a",
+          "request": {
+            "case": "4a",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S6",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "guest",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 168h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 168,
+              "rpo_warning": "recovery point 168h exceeds the 24h target in BK-03"
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S6 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "skipped",
+                "detail": "baseline: guests and staff share one network and one key"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 168h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": false,
+          "detail": "expected DENY, engine said ALLOW"
+        },
+        {
+          "test": "AT-04",
+          "case": "4b",
+          "request": {
+            "case": "4b",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S6",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 168h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 168,
+              "rpo_warning": "recovery point 168h exceeds the 24h target in BK-03"
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S6 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "skipped",
+                "detail": "baseline: guests and staff share one network and one key"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 168h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-05",
+          "case": "5a",
+          "request": {
+            "case": "5a",
+            "actor": "P-LAB1",
+            "account": "acct-lab1",
+            "role": "ROL-LAB",
+            "resource": "S2",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": true,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 168h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 168,
+              "rpo_warning": "recovery point 168h exceeds the 24h target in BK-03"
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "skipped",
+                "detail": "baseline: MFA is licensed but switched off"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "pass",
+                "detail": "assignment or care relationship present"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "skipped",
+                "detail": "baseline: guests and staff share one network and one key"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 168h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-05",
+          "case": "5b",
+          "request": {
+            "case": "5b",
+            "actor": "P-LAB1",
+            "account": "acct-lab1",
+            "role": "ROL-LAB",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-06",
+            "reason": "no assignment and no care relationship: the record is outside the actor's worklist (LabLink and the EHR enforce this)",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "skipped",
+                "detail": "baseline: MFA is licensed but switched off"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "deny",
+                "detail": "no assignment and no care relationship: the record is outside the actor's worklist (LabLink and the EHR enforce this)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        },
+        {
+          "test": "AT-06",
+          "case": "6a",
+          "request": {
+            "case": "6a",
+            "actor": "P-ITA",
+            "account": "acct-ita",
+            "role": "ROL-ITA",
+            "resource": "S7",
+            "action": "restore",
+            "clinic": "both",
+            "record_clinic": "both",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [
+              "acct-gm",
+              "acct-ops"
+            ],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 168h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 168,
+              "rpo_warning": "recovery point 168h exceeds the 24h target in BK-03"
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S7 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "skipped",
+                "detail": "baseline: guests and staff share one network and one key"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "skipped",
+                "detail": "baseline: one person restores from the weekly USB copy"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 168h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": 24,
+          "pass": false,
+          "detail": "expected ALLOW, engine said ALLOW; RPO 168h, target <= 24h"
+        },
+        {
+          "test": "AT-06",
+          "case": "6b",
+          "request": {
+            "case": "6b",
+            "actor": "P-ITA",
+            "account": "acct-ita",
+            "role": "ROL-ITA",
+            "resource": "S7",
+            "action": "restore",
+            "clinic": "both",
+            "record_clinic": "both",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [
+              "acct-gm",
+              "SVC-ITHELP"
+            ],
+            "break_glass_reason": "",
+            "note": "the IT Administrator controls SVC-ITHELP himself"
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 168h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 168,
+              "rpo_warning": "recovery point 168h exceeds the 24h target in BK-03"
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "skipped",
+                "detail": "baseline: shared 'frontdesk' login in use; AC-01 not implemented"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S7 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "skipped",
+                "detail": "baseline: one shared login reaches every clinic system; no matrix is enforced"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "skipped",
+                "detail": "baseline: both clinics share one flat network and one share"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "skipped",
+                "detail": "baseline: guests and staff share one network and one key"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "skipped",
+                "detail": "baseline: one person restores from the weekly USB copy"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 168h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": false,
+          "detail": "expected DENY, engine said ALLOW"
+        }
+      ],
+      "tests": {
+        "AT-01": {
+          "title": "Least privilege: a receptionist must not reach the billing module",
+          "risk": "R1",
+          "control": "O1",
+          "clause": "AC-02",
+          "question": "Can a receptionist open, or write to, a system outside the role list?",
+          "passed": false,
+          "cases": [
+            "1a",
+            "1b"
+          ]
+        },
+        "AT-02": {
+          "title": "One person, one account: the shared 'frontdesk' login is refused",
+          "risk": "R1",
+          "control": "O1",
+          "clause": "AC-01",
+          "question": "Does the engine accept a credential that five people know?",
+          "passed": false,
+          "cases": [
+            "2a",
+            "2b"
+          ]
+        },
+        "AT-03": {
+          "title": "Second factor: MediCore refuses a request with no MFA",
+          "risk": "R1, R5",
+          "control": "O1",
+          "clause": "AC-04",
+          "question": "Can a correct password alone open the EHR?",
+          "passed": false,
+          "cases": [
+            "3a",
+            "3b"
+          ]
+        },
+        "AT-04": {
+          "title": "Network isolation: a guest-network device cannot reach the NAS",
+          "risk": "R8, R6",
+          "control": "O4",
+          "clause": "NW-01, AC-08",
+          "question": "Does the same credential behave differently on the guest SSID?",
+          "passed": false,
+          "cases": [
+            "4a",
+            "4b"
+          ]
+        },
+        "AT-05": {
+          "title": "Clinical assignment: the laboratory cannot open another patient's record",
+          "risk": "R3",
+          "control": "Procedure",
+          "clause": "CL-01, CL-02",
+          "question": "Is R3 an access-control problem at all?",
+          "passed": true,
+          "cases": [
+            "5a",
+            "5b"
+          ]
+        },
+        "AT-06": {
+          "title": "Two-person restore: one person cannot restore the clinic's data",
+          "risk": "R7, R2",
+          "control": "O3",
+          "clause": "BK-02, BK-03",
+          "question": "Can one person restore alone, and how old is the copy?",
+          "passed": false,
+          "cases": [
+            "6a",
+            "6b"
+          ]
+        }
+      },
+      "tests_passed": 1,
+      "tests_run": 6
+    },
+    {
+      "key": "target_v1",
+      "label": "Design run 1: controls O1-O5 in place, RULE-08 at version 1.0",
+      "clock": "2026-11-20T10:00:00+02:00",
+      "profile": {
+        "key": "target_v1",
+        "label": "Design after O1-O5: named accounts, MFA, matrix enforced, guest VLAN, two-person restore",
+        "named_accounts": true,
+        "mfa_required": true,
+        "least_privilege": true,
+        "clinic_scope": true,
+        "guest_isolation": true,
+        "open_share": false,
+        "two_person_restore": true,
+        "snapshot_hours": 4,
+        "rule_version": "1.0"
+      },
+      "cases": [
+        {
+          "test": "AT-01",
+          "case": "1a",
+          "request": {
+            "case": "1a",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S4",
+            "action": "write",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-04",
+            "reason": "no grant: Receptionist / Clinic Supervisor has no access to S4; the matrix denies by default",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S4 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "deny",
+                "detail": "no grant: Receptionist / Clinic Supervisor has no access to S4; the matrix denies by default"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        },
+        {
+          "test": "AT-01",
+          "case": "1b",
+          "request": {
+            "case": "1b",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "pass",
+                "detail": "second factor satisfied"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant READ via AC-02 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "pass",
+                "detail": "record is inside the actor's clinic (Dokki)"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-02",
+          "case": "2a",
+          "request": {
+            "case": "2a",
+            "actor": "P-REC2",
+            "account": "frontdesk",
+            "role": "ROL-REC",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-02",
+            "reason": "'frontdesk' is a shared account; AC-01 requires a named personal account",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "deny",
+                "detail": "'frontdesk' is a shared account; AC-01 requires a named personal account"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        },
+        {
+          "test": "AT-02",
+          "case": "2b",
+          "request": {
+            "case": "2b",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "pass",
+                "detail": "second factor satisfied"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant READ via AC-02 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "pass",
+                "detail": "record is inside the actor's clinic (Dokki)"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-03",
+          "case": "3a",
+          "request": {
+            "case": "3a",
+            "actor": "P-MED1",
+            "account": "acct-med1",
+            "role": "ROL-MED",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": false,
+            "relationship": true,
+            "mfa": false,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-03",
+            "reason": "S1 holds sensitive data and the request carries no second factor; AC-04 has no exempt role",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "deny",
+                "detail": "S1 holds sensitive data and the request carries no second factor; AC-04 has no exempt role"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        },
+        {
+          "test": "AT-03",
+          "case": "3b",
+          "request": {
+            "case": "3b",
+            "actor": "P-MED1",
+            "account": "acct-med1",
+            "role": "ROL-MED",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": false,
+            "relationship": true,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "pass",
+                "detail": "second factor satisfied"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant WRITE via AC-07 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "not-applicable",
+                "detail": "grant is not clinic-scoped"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "pass",
+                "detail": "assignment or care relationship present"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-04",
+          "case": "4a",
+          "request": {
+            "case": "4a",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S6",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "guest",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-07",
+            "reason": "guest network has no route to S6; the VLAN is isolated",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S6 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant READ via DA-05 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "pass",
+                "detail": "record is inside the actor's clinic (Dokki)"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "deny",
+                "detail": "guest network has no route to S6; the VLAN is isolated"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        },
+        {
+          "test": "AT-04",
+          "case": "4b",
+          "request": {
+            "case": "4b",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S6",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S6 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant READ via DA-05 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "pass",
+                "detail": "record is inside the actor's clinic (Dokki)"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-05",
+          "case": "5a",
+          "request": {
+            "case": "5a",
+            "actor": "P-LAB1",
+            "account": "acct-lab1",
+            "role": "ROL-LAB",
+            "resource": "S2",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": true,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "pass",
+                "detail": "second factor satisfied"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant WRITE via CL-01 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "not-applicable",
+                "detail": "grant is not clinic-scoped"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "pass",
+                "detail": "assignment or care relationship present"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-05",
+          "case": "5b",
+          "request": {
+            "case": "5b",
+            "actor": "P-LAB1",
+            "account": "acct-lab1",
+            "role": "ROL-LAB",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-06",
+            "reason": "no assignment and no care relationship: the record is outside the actor's worklist (LabLink and the EHR enforce this)",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "pass",
+                "detail": "second factor satisfied"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant READ via CL-01 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "not-applicable",
+                "detail": "grant is not clinic-scoped"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "deny",
+                "detail": "no assignment and no care relationship: the record is outside the actor's worklist (LabLink and the EHR enforce this)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        },
+        {
+          "test": "AT-06",
+          "case": "6a",
+          "request": {
+            "case": "6a",
+            "actor": "P-ITA",
+            "account": "acct-ita",
+            "role": "ROL-ITA",
+            "resource": "S7",
+            "action": "restore",
+            "clinic": "both",
+            "record_clinic": "both",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [
+              "acct-gm",
+              "acct-ops"
+            ],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": true,
+              "witness": "named witness signs the restore record",
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S7 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant ADMIN via BK-03 covers RESTORE"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "not-applicable",
+                "detail": "grant is not clinic-scoped"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "pass",
+                "detail": "2 distinct approver entries: acct-gm, acct-ops"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "ALLOW",
+          "rpo_max": 24,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW; RPO 4h, target <= 24h"
+        },
+        {
+          "test": "AT-06",
+          "case": "6b",
+          "request": {
+            "case": "6b",
+            "actor": "P-ITA",
+            "account": "acct-ita",
+            "role": "ROL-ITA",
+            "resource": "S7",
+            "action": "restore",
+            "clinic": "both",
+            "record_clinic": "both",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [
+              "acct-gm",
+              "SVC-ITHELP"
+            ],
+            "break_glass_reason": "",
+            "note": "the IT Administrator controls SVC-ITHELP himself"
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": true,
+              "witness": "named witness signs the restore record",
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S7 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant ADMIN via BK-03 covers RESTORE"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "not-applicable",
+                "detail": "grant is not clinic-scoped"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "pass",
+                "detail": "2 distinct approver entries: acct-gm, SVC-ITHELP"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.0"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": false,
+          "detail": "expected DENY, engine said ALLOW"
+        }
+      ],
+      "tests": {
+        "AT-01": {
+          "title": "Least privilege: a receptionist must not reach the billing module",
+          "risk": "R1",
+          "control": "O1",
+          "clause": "AC-02",
+          "question": "Can a receptionist open, or write to, a system outside the role list?",
+          "passed": true,
+          "cases": [
+            "1a",
+            "1b"
+          ]
+        },
+        "AT-02": {
+          "title": "One person, one account: the shared 'frontdesk' login is refused",
+          "risk": "R1",
+          "control": "O1",
+          "clause": "AC-01",
+          "question": "Does the engine accept a credential that five people know?",
+          "passed": true,
+          "cases": [
+            "2a",
+            "2b"
+          ]
+        },
+        "AT-03": {
+          "title": "Second factor: MediCore refuses a request with no MFA",
+          "risk": "R1, R5",
+          "control": "O1",
+          "clause": "AC-04",
+          "question": "Can a correct password alone open the EHR?",
+          "passed": true,
+          "cases": [
+            "3a",
+            "3b"
+          ]
+        },
+        "AT-04": {
+          "title": "Network isolation: a guest-network device cannot reach the NAS",
+          "risk": "R8, R6",
+          "control": "O4",
+          "clause": "NW-01, AC-08",
+          "question": "Does the same credential behave differently on the guest SSID?",
+          "passed": true,
+          "cases": [
+            "4a",
+            "4b"
+          ]
+        },
+        "AT-05": {
+          "title": "Clinical assignment: the laboratory cannot open another patient's record",
+          "risk": "R3",
+          "control": "Procedure",
+          "clause": "CL-01, CL-02",
+          "question": "Is R3 an access-control problem at all?",
+          "passed": true,
+          "cases": [
+            "5a",
+            "5b"
+          ]
+        },
+        "AT-06": {
+          "title": "Two-person restore: one person cannot restore the clinic's data",
+          "risk": "R7, R2",
+          "control": "O3",
+          "clause": "BK-02, BK-03",
+          "question": "Can one person restore alone, and how old is the copy?",
+          "passed": false,
+          "cases": [
+            "6a",
+            "6b"
+          ]
+        }
+      },
+      "tests_passed": 5,
+      "tests_run": 6
+    },
+    {
+      "key": "target_v2",
+      "label": "Design run 2: RULE-08 repaired to version 1.1 after the AT-06 failure",
+      "clock": "2026-11-21T09:30:00+02:00",
+      "profile": {
+        "key": "target_v2",
+        "label": "Design after O1-O5: named accounts, MFA, matrix enforced, guest VLAN, two-person restore",
+        "named_accounts": true,
+        "mfa_required": true,
+        "least_privilege": true,
+        "clinic_scope": true,
+        "guest_isolation": true,
+        "open_share": false,
+        "two_person_restore": true,
+        "snapshot_hours": 4,
+        "rule_version": "1.1"
+      },
+      "cases": [
+        {
+          "test": "AT-01",
+          "case": "1a",
+          "request": {
+            "case": "1a",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S4",
+            "action": "write",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-04",
+            "reason": "no grant: Receptionist / Clinic Supervisor has no access to S4; the matrix denies by default",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S4 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "deny",
+                "detail": "no grant: Receptionist / Clinic Supervisor has no access to S4; the matrix denies by default"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        },
+        {
+          "test": "AT-01",
+          "case": "1b",
+          "request": {
+            "case": "1b",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "pass",
+                "detail": "second factor satisfied"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant READ via AC-02 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "pass",
+                "detail": "record is inside the actor's clinic (Dokki)"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-02",
+          "case": "2a",
+          "request": {
+            "case": "2a",
+            "actor": "P-REC2",
+            "account": "frontdesk",
+            "role": "ROL-REC",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-02",
+            "reason": "'frontdesk' is a shared account; AC-01 requires a named personal account",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "deny",
+                "detail": "'frontdesk' is a shared account; AC-01 requires a named personal account"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        },
+        {
+          "test": "AT-02",
+          "case": "2b",
+          "request": {
+            "case": "2b",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "pass",
+                "detail": "second factor satisfied"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant READ via AC-02 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "pass",
+                "detail": "record is inside the actor's clinic (Dokki)"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-03",
+          "case": "3a",
+          "request": {
+            "case": "3a",
+            "actor": "P-MED1",
+            "account": "acct-med1",
+            "role": "ROL-MED",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": false,
+            "relationship": true,
+            "mfa": false,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-03",
+            "reason": "S1 holds sensitive data and the request carries no second factor; AC-04 has no exempt role",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "deny",
+                "detail": "S1 holds sensitive data and the request carries no second factor; AC-04 has no exempt role"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        },
+        {
+          "test": "AT-03",
+          "case": "3b",
+          "request": {
+            "case": "3b",
+            "actor": "P-MED1",
+            "account": "acct-med1",
+            "role": "ROL-MED",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": false,
+            "relationship": true,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "pass",
+                "detail": "second factor satisfied"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant WRITE via AC-07 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "not-applicable",
+                "detail": "grant is not clinic-scoped"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "pass",
+                "detail": "assignment or care relationship present"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-04",
+          "case": "4a",
+          "request": {
+            "case": "4a",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S6",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "guest",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-07",
+            "reason": "guest network has no route to S6; the VLAN is isolated",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S6 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant READ via DA-05 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "pass",
+                "detail": "record is inside the actor's clinic (Dokki)"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "deny",
+                "detail": "guest network has no route to S6; the VLAN is isolated"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        },
+        {
+          "test": "AT-04",
+          "case": "4b",
+          "request": {
+            "case": "4b",
+            "actor": "P-REC2",
+            "account": "acct-rec2",
+            "role": "ROL-REC",
+            "resource": "S6",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S6 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant READ via DA-05 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "pass",
+                "detail": "record is inside the actor's clinic (Dokki)"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-05",
+          "case": "5a",
+          "request": {
+            "case": "5a",
+            "actor": "P-LAB1",
+            "account": "acct-lab1",
+            "role": "ROL-LAB",
+            "resource": "S2",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": true,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": false,
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "pass",
+                "detail": "second factor satisfied"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant WRITE via CL-01 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "not-applicable",
+                "detail": "grant is not clinic-scoped"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "pass",
+                "detail": "assignment or care relationship present"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "not-applicable",
+                "detail": "not a privileged action"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "ALLOW",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW"
+        },
+        {
+          "test": "AT-05",
+          "case": "5b",
+          "request": {
+            "case": "5b",
+            "actor": "P-LAB1",
+            "account": "acct-lab1",
+            "role": "ROL-LAB",
+            "resource": "S1",
+            "action": "read",
+            "clinic": "Dokki",
+            "record_clinic": "Dokki",
+            "account_active": true,
+            "clinical_content": true,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-06",
+            "reason": "no assignment and no care relationship: the record is outside the actor's worklist (LabLink and the EHR enforce this)",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "pass",
+                "detail": "second factor satisfied"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant READ via CL-01 covers READ"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "not-applicable",
+                "detail": "grant is not clinic-scoped"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "deny",
+                "detail": "no assignment and no care relationship: the record is outside the actor's worklist (LabLink and the EHR enforce this)"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        },
+        {
+          "test": "AT-06",
+          "case": "6a",
+          "request": {
+            "case": "6a",
+            "actor": "P-ITA",
+            "account": "acct-ita",
+            "role": "ROL-ITA",
+            "resource": "S7",
+            "action": "restore",
+            "clinic": "both",
+            "record_clinic": "both",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [
+              "acct-gm",
+              "acct-ops"
+            ],
+            "break_glass_reason": "",
+            "note": ""
+          },
+          "decision": {
+            "effect": "ALLOW",
+            "rule": "RULE-09",
+            "reason": "every rule passed; RPO 4h",
+            "obligations": {
+              "log": "decision written to the access log",
+              "review": "monthly",
+              "two_person": true,
+              "witness": "named witness signs the restore record",
+              "rpo_hours": 4
+            },
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S7 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant ADMIN via BK-03 covers RESTORE"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "not-applicable",
+                "detail": "grant is not clinic-scoped"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "pass",
+                "detail": "two different people outside the requester approved the restore"
+              },
+              {
+                "rule": "RULE-09",
+                "result": "pass",
+                "detail": "ALLOW; log and obligations recorded (RPO 4h)"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "ALLOW",
+          "rpo_max": 24,
+          "pass": true,
+          "detail": "expected ALLOW, engine said ALLOW; RPO 4h, target <= 24h"
+        },
+        {
+          "test": "AT-06",
+          "case": "6b",
+          "request": {
+            "case": "6b",
+            "actor": "P-ITA",
+            "account": "acct-ita",
+            "role": "ROL-ITA",
+            "resource": "S7",
+            "action": "restore",
+            "clinic": "both",
+            "record_clinic": "both",
+            "account_active": true,
+            "clinical_content": false,
+            "assigned": false,
+            "relationship": false,
+            "mfa": true,
+            "network": "staff",
+            "ticket": "",
+            "approvers": [
+              "acct-gm",
+              "SVC-ITHELP"
+            ],
+            "break_glass_reason": "",
+            "note": "the IT Administrator controls SVC-ITHELP himself"
+          },
+          "decision": {
+            "effect": "DENY",
+            "rule": "RULE-08",
+            "reason": "approver(s) SVC-ITHELP are shared or service accounts, not people; BK-03 needs two people",
+            "obligations": {},
+            "trace": [
+              {
+                "rule": "RULE-01",
+                "result": "pass",
+                "detail": "account exists and is enabled"
+              },
+              {
+                "rule": "RULE-02",
+                "result": "pass",
+                "detail": "named personal account, owner matches the requester"
+              },
+              {
+                "rule": "RULE-03",
+                "result": "not-applicable",
+                "detail": "S7 is not a sensitive-data system"
+              },
+              {
+                "rule": "RULE-04",
+                "result": "pass",
+                "detail": "grant ADMIN via BK-03 covers RESTORE"
+              },
+              {
+                "rule": "RULE-05",
+                "result": "not-applicable",
+                "detail": "grant is not clinic-scoped"
+              },
+              {
+                "rule": "RULE-06",
+                "result": "not-applicable",
+                "detail": "request does not open clinical content"
+              },
+              {
+                "rule": "RULE-07",
+                "result": "pass",
+                "detail": "network zone 'staff' is permitted for this resource"
+              },
+              {
+                "rule": "RULE-08",
+                "result": "deny",
+                "detail": "approver(s) SVC-ITHELP are shared or service accounts, not people; BK-03 needs two people"
+              }
+            ],
+            "rule_version": "1.1"
+          },
+          "expect": "DENY",
+          "rpo_max": null,
+          "pass": true,
+          "detail": "expected DENY, engine said DENY"
+        }
+      ],
+      "tests": {
+        "AT-01": {
+          "title": "Least privilege: a receptionist must not reach the billing module",
+          "risk": "R1",
+          "control": "O1",
+          "clause": "AC-02",
+          "question": "Can a receptionist open, or write to, a system outside the role list?",
+          "passed": true,
+          "cases": [
+            "1a",
+            "1b"
+          ]
+        },
+        "AT-02": {
+          "title": "One person, one account: the shared 'frontdesk' login is refused",
+          "risk": "R1",
+          "control": "O1",
+          "clause": "AC-01",
+          "question": "Does the engine accept a credential that five people know?",
+          "passed": true,
+          "cases": [
+            "2a",
+            "2b"
+          ]
+        },
+        "AT-03": {
+          "title": "Second factor: MediCore refuses a request with no MFA",
+          "risk": "R1, R5",
+          "control": "O1",
+          "clause": "AC-04",
+          "question": "Can a correct password alone open the EHR?",
+          "passed": true,
+          "cases": [
+            "3a",
+            "3b"
+          ]
+        },
+        "AT-04": {
+          "title": "Network isolation: a guest-network device cannot reach the NAS",
+          "risk": "R8, R6",
+          "control": "O4",
+          "clause": "NW-01, AC-08",
+          "question": "Does the same credential behave differently on the guest SSID?",
+          "passed": true,
+          "cases": [
+            "4a",
+            "4b"
+          ]
+        },
+        "AT-05": {
+          "title": "Clinical assignment: the laboratory cannot open another patient's record",
+          "risk": "R3",
+          "control": "Procedure",
+          "clause": "CL-01, CL-02",
+          "question": "Is R3 an access-control problem at all?",
+          "passed": true,
+          "cases": [
+            "5a",
+            "5b"
+          ]
+        },
+        "AT-06": {
+          "title": "Two-person restore: one person cannot restore the clinic's data",
+          "risk": "R7, R2",
+          "control": "O3",
+          "clause": "BK-02, BK-03",
+          "question": "Can one person restore alone, and how old is the copy?",
+          "passed": true,
+          "cases": [
+            "6a",
+            "6b"
+          ]
+        }
+      },
+      "tests_passed": 6,
+      "tests_run": 6
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "AT-01": "FAIL",
+      "AT-02": "FAIL",
+      "AT-03": "FAIL",
+      "AT-04": "FAIL",
+      "AT-05": "PASS",
+      "AT-06": "FAIL"
+    },
+    "target_v1": {
+      "AT-01": "PASS",
+      "AT-02": "PASS",
+      "AT-03": "PASS",
+      "AT-04": "PASS",
+      "AT-05": "PASS",
+      "AT-06": "FAIL"
+    },
+    "target_v2": {
+      "AT-01": "PASS",
+      "AT-02": "PASS",
+      "AT-03": "PASS",
+      "AT-04": "PASS",
+      "AT-05": "PASS",
+      "AT-06": "PASS"
+    }
+  }
+}

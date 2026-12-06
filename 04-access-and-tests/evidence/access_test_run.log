@@ -1,0 +1,450 @@
+==============================================================================
+NileCare Clinics - Stage 4 access test run (simulated)
+Engine: _build/access_engine.py, mock decision engine (AS-13, AS-25)
+Harness: Python 3.12.3
+No real system, no real patient data. Times are simulated by the harness.
+==============================================================================
+
+------------------------------------------------------------------------------
+RUN baseline  |  clock 2026-11-17T09:15:00+02:00
+Baseline run: NileCare as it is before any control is installed
+profile: named_accounts=False, mfa=False, matrix=False, guest_isolation=False, two_person_restore=False, snapshot=168h, RULE-08 v1.0
+------------------------------------------------------------------------------
+
+AT-01 1a  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; WRITE S4
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   not-applicable S4 is not a sensitive-data system
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   skipped        baseline: guests and staff share one network and one key
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 168h)
+        DECISION ALLOW  (RULE-09)  FAIL  [expected DENY, engine said ALLOW]
+
+AT-01 1b  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S1
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   skipped        baseline: MFA is licensed but switched off
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   skipped        baseline: guests and staff share one network and one key
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 168h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-01 VERDICT: FAIL - Least privilege: a receptionist must not reach the billing module
+
+AT-02 2a  REQUEST  P-REC2 via 'frontdesk'; ROL-REC; READ S1
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   skipped        baseline: MFA is licensed but switched off
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   skipped        baseline: guests and staff share one network and one key
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 168h)
+        DECISION ALLOW  (RULE-09)  FAIL  [expected DENY, engine said ALLOW]
+
+AT-02 2b  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S1
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   skipped        baseline: MFA is licensed but switched off
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   skipped        baseline: guests and staff share one network and one key
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 168h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-02 VERDICT: FAIL - One person, one account: the shared 'frontdesk' login is refused
+
+AT-03 3a  REQUEST  P-MED1 via 'acct-med1'; ROL-MED; READ S1; clinical content; care relationship; no second factor
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   skipped        baseline: MFA is licensed but switched off
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   pass           assignment or care relationship present
+        RULE-07   skipped        baseline: guests and staff share one network and one key
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 168h)
+        DECISION ALLOW  (RULE-09)  FAIL  [expected DENY, engine said ALLOW]
+
+AT-03 3b  REQUEST  P-MED1 via 'acct-med1'; ROL-MED; READ S1; clinical content; care relationship
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   skipped        baseline: MFA is licensed but switched off
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   pass           assignment or care relationship present
+        RULE-07   skipped        baseline: guests and staff share one network and one key
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 168h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-03 VERDICT: FAIL - Second factor: MediCore refuses a request with no MFA
+
+AT-04 4a  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S6; guest network
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   not-applicable S6 is not a sensitive-data system
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   skipped        baseline: guests and staff share one network and one key
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 168h)
+        DECISION ALLOW  (RULE-09)  FAIL  [expected DENY, engine said ALLOW]
+
+AT-04 4b  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S6
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   not-applicable S6 is not a sensitive-data system
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   skipped        baseline: guests and staff share one network and one key
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 168h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-04 VERDICT: FAIL - Network isolation: a guest-network device cannot reach the NAS
+
+AT-05 5a  REQUEST  P-LAB1 via 'acct-lab1'; ROL-LAB; READ S2; clinical content; assigned
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   skipped        baseline: MFA is licensed but switched off
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   pass           assignment or care relationship present
+        RULE-07   skipped        baseline: guests and staff share one network and one key
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 168h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+AT-05 5b  REQUEST  P-LAB1 via 'acct-lab1'; ROL-LAB; READ S1; clinical content
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   skipped        baseline: MFA is licensed but switched off
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   deny           no assignment and no care relationship: the record is outside the actor's worklist (LabLink and the EHR enforce this)
+        DECISION DENY   (RULE-06)  PASS  [expected DENY, engine said DENY]
+
+  AT-05 VERDICT: PASS - Clinical assignment: the laboratory cannot open another patient's record
+
+AT-06 6a  REQUEST  P-ITA via 'acct-ita'; ROL-ITA; RESTORE S7; approvers acct-gm + acct-ops
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   not-applicable S7 is not a sensitive-data system
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   skipped        baseline: guests and staff share one network and one key
+        RULE-08   skipped        baseline: one person restores from the weekly USB copy
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 168h)
+        DECISION ALLOW  (RULE-09)  FAIL  [expected ALLOW, engine said ALLOW; RPO 168h, target <= 24h]
+
+AT-06 6b  REQUEST  P-ITA via 'acct-ita'; ROL-ITA; RESTORE S7; approvers acct-gm + SVC-ITHELP
+        RULE-01   pass           account exists and is enabled
+        RULE-02   skipped        baseline: shared 'frontdesk' login in use; AC-01 not implemented
+        RULE-03   not-applicable S7 is not a sensitive-data system
+        RULE-04   skipped        baseline: one shared login reaches every clinic system; no matrix is enforced
+        RULE-05   skipped        baseline: both clinics share one flat network and one share
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   skipped        baseline: guests and staff share one network and one key
+        RULE-08   skipped        baseline: one person restores from the weekly USB copy
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 168h)
+        DECISION ALLOW  (RULE-09)  FAIL  [expected DENY, engine said ALLOW]
+
+  AT-06 VERDICT: FAIL - Two-person restore: one person cannot restore the clinic's data
+
+------------------------------------------------------------------------------
+RUN target_v1  |  clock 2026-11-20T10:00:00+02:00
+Design run 1: controls O1-O5 in place, RULE-08 at version 1.0
+profile: named_accounts=True, mfa=True, matrix=True, guest_isolation=True, two_person_restore=True, snapshot=4h, RULE-08 v1.0
+------------------------------------------------------------------------------
+
+AT-01 1a  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; WRITE S4
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   not-applicable S4 is not a sensitive-data system
+        RULE-04   deny           no grant: Receptionist / Clinic Supervisor has no access to S4; the matrix denies by default
+        DECISION DENY   (RULE-04)  PASS  [expected DENY, engine said DENY]
+
+AT-01 1b  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S1
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   pass           second factor satisfied
+        RULE-04   pass           grant READ via AC-02 covers READ
+        RULE-05   pass           record is inside the actor's clinic (Dokki)
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-01 VERDICT: PASS - Least privilege: a receptionist must not reach the billing module
+
+AT-02 2a  REQUEST  P-REC2 via 'frontdesk'; ROL-REC; READ S1
+        RULE-01   pass           account exists and is enabled
+        RULE-02   deny           'frontdesk' is a shared account; AC-01 requires a named personal account
+        DECISION DENY   (RULE-02)  PASS  [expected DENY, engine said DENY]
+
+AT-02 2b  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S1
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   pass           second factor satisfied
+        RULE-04   pass           grant READ via AC-02 covers READ
+        RULE-05   pass           record is inside the actor's clinic (Dokki)
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-02 VERDICT: PASS - One person, one account: the shared 'frontdesk' login is refused
+
+AT-03 3a  REQUEST  P-MED1 via 'acct-med1'; ROL-MED; READ S1; clinical content; care relationship; no second factor
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   deny           S1 holds sensitive data and the request carries no second factor; AC-04 has no exempt role
+        DECISION DENY   (RULE-03)  PASS  [expected DENY, engine said DENY]
+
+AT-03 3b  REQUEST  P-MED1 via 'acct-med1'; ROL-MED; READ S1; clinical content; care relationship
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   pass           second factor satisfied
+        RULE-04   pass           grant WRITE via AC-07 covers READ
+        RULE-05   not-applicable grant is not clinic-scoped
+        RULE-06   pass           assignment or care relationship present
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-03 VERDICT: PASS - Second factor: MediCore refuses a request with no MFA
+
+AT-04 4a  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S6; guest network
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   not-applicable S6 is not a sensitive-data system
+        RULE-04   pass           grant READ via DA-05 covers READ
+        RULE-05   pass           record is inside the actor's clinic (Dokki)
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   deny           guest network has no route to S6; the VLAN is isolated
+        DECISION DENY   (RULE-07)  PASS  [expected DENY, engine said DENY]
+
+AT-04 4b  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S6
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   not-applicable S6 is not a sensitive-data system
+        RULE-04   pass           grant READ via DA-05 covers READ
+        RULE-05   pass           record is inside the actor's clinic (Dokki)
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-04 VERDICT: PASS - Network isolation: a guest-network device cannot reach the NAS
+
+AT-05 5a  REQUEST  P-LAB1 via 'acct-lab1'; ROL-LAB; READ S2; clinical content; assigned
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   pass           second factor satisfied
+        RULE-04   pass           grant WRITE via CL-01 covers READ
+        RULE-05   not-applicable grant is not clinic-scoped
+        RULE-06   pass           assignment or care relationship present
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+AT-05 5b  REQUEST  P-LAB1 via 'acct-lab1'; ROL-LAB; READ S1; clinical content
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   pass           second factor satisfied
+        RULE-04   pass           grant READ via CL-01 covers READ
+        RULE-05   not-applicable grant is not clinic-scoped
+        RULE-06   deny           no assignment and no care relationship: the record is outside the actor's worklist (LabLink and the EHR enforce this)
+        DECISION DENY   (RULE-06)  PASS  [expected DENY, engine said DENY]
+
+  AT-05 VERDICT: PASS - Clinical assignment: the laboratory cannot open another patient's record
+
+AT-06 6a  REQUEST  P-ITA via 'acct-ita'; ROL-ITA; RESTORE S7; approvers acct-gm + acct-ops
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   not-applicable S7 is not a sensitive-data system
+        RULE-04   pass           grant ADMIN via BK-03 covers RESTORE
+        RULE-05   not-applicable grant is not clinic-scoped
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   pass           2 distinct approver entries: acct-gm, acct-ops
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW; RPO 4h, target <= 24h]
+
+AT-06 6b  REQUEST  P-ITA via 'acct-ita'; ROL-ITA; RESTORE S7; approvers acct-gm + SVC-ITHELP
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   not-applicable S7 is not a sensitive-data system
+        RULE-04   pass           grant ADMIN via BK-03 covers RESTORE
+        RULE-05   not-applicable grant is not clinic-scoped
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   pass           2 distinct approver entries: acct-gm, SVC-ITHELP
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  FAIL  [expected DENY, engine said ALLOW]
+
+  AT-06 VERDICT: FAIL - Two-person restore: one person cannot restore the clinic's data
+
+------------------------------------------------------------------------------
+RUN target_v2  |  clock 2026-11-21T09:30:00+02:00
+Design run 2: RULE-08 repaired to version 1.1 after the AT-06 failure
+profile: named_accounts=True, mfa=True, matrix=True, guest_isolation=True, two_person_restore=True, snapshot=4h, RULE-08 v1.1
+------------------------------------------------------------------------------
+
+AT-01 1a  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; WRITE S4
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   not-applicable S4 is not a sensitive-data system
+        RULE-04   deny           no grant: Receptionist / Clinic Supervisor has no access to S4; the matrix denies by default
+        DECISION DENY   (RULE-04)  PASS  [expected DENY, engine said DENY]
+
+AT-01 1b  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S1
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   pass           second factor satisfied
+        RULE-04   pass           grant READ via AC-02 covers READ
+        RULE-05   pass           record is inside the actor's clinic (Dokki)
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-01 VERDICT: PASS - Least privilege: a receptionist must not reach the billing module
+
+AT-02 2a  REQUEST  P-REC2 via 'frontdesk'; ROL-REC; READ S1
+        RULE-01   pass           account exists and is enabled
+        RULE-02   deny           'frontdesk' is a shared account; AC-01 requires a named personal account
+        DECISION DENY   (RULE-02)  PASS  [expected DENY, engine said DENY]
+
+AT-02 2b  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S1
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   pass           second factor satisfied
+        RULE-04   pass           grant READ via AC-02 covers READ
+        RULE-05   pass           record is inside the actor's clinic (Dokki)
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-02 VERDICT: PASS - One person, one account: the shared 'frontdesk' login is refused
+
+AT-03 3a  REQUEST  P-MED1 via 'acct-med1'; ROL-MED; READ S1; clinical content; care relationship; no second factor
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   deny           S1 holds sensitive data and the request carries no second factor; AC-04 has no exempt role
+        DECISION DENY   (RULE-03)  PASS  [expected DENY, engine said DENY]
+
+AT-03 3b  REQUEST  P-MED1 via 'acct-med1'; ROL-MED; READ S1; clinical content; care relationship
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   pass           second factor satisfied
+        RULE-04   pass           grant WRITE via AC-07 covers READ
+        RULE-05   not-applicable grant is not clinic-scoped
+        RULE-06   pass           assignment or care relationship present
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-03 VERDICT: PASS - Second factor: MediCore refuses a request with no MFA
+
+AT-04 4a  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S6; guest network
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   not-applicable S6 is not a sensitive-data system
+        RULE-04   pass           grant READ via DA-05 covers READ
+        RULE-05   pass           record is inside the actor's clinic (Dokki)
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   deny           guest network has no route to S6; the VLAN is isolated
+        DECISION DENY   (RULE-07)  PASS  [expected DENY, engine said DENY]
+
+AT-04 4b  REQUEST  P-REC2 via 'acct-rec2'; ROL-REC; READ S6
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   not-applicable S6 is not a sensitive-data system
+        RULE-04   pass           grant READ via DA-05 covers READ
+        RULE-05   pass           record is inside the actor's clinic (Dokki)
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+  AT-04 VERDICT: PASS - Network isolation: a guest-network device cannot reach the NAS
+
+AT-05 5a  REQUEST  P-LAB1 via 'acct-lab1'; ROL-LAB; READ S2; clinical content; assigned
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   pass           second factor satisfied
+        RULE-04   pass           grant WRITE via CL-01 covers READ
+        RULE-05   not-applicable grant is not clinic-scoped
+        RULE-06   pass           assignment or care relationship present
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   not-applicable not a privileged action
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW]
+
+AT-05 5b  REQUEST  P-LAB1 via 'acct-lab1'; ROL-LAB; READ S1; clinical content
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   pass           second factor satisfied
+        RULE-04   pass           grant READ via CL-01 covers READ
+        RULE-05   not-applicable grant is not clinic-scoped
+        RULE-06   deny           no assignment and no care relationship: the record is outside the actor's worklist (LabLink and the EHR enforce this)
+        DECISION DENY   (RULE-06)  PASS  [expected DENY, engine said DENY]
+
+  AT-05 VERDICT: PASS - Clinical assignment: the laboratory cannot open another patient's record
+
+AT-06 6a  REQUEST  P-ITA via 'acct-ita'; ROL-ITA; RESTORE S7; approvers acct-gm + acct-ops
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   not-applicable S7 is not a sensitive-data system
+        RULE-04   pass           grant ADMIN via BK-03 covers RESTORE
+        RULE-05   not-applicable grant is not clinic-scoped
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   pass           two different people outside the requester approved the restore
+        RULE-09   pass           ALLOW; log and obligations recorded (RPO 4h)
+        DECISION ALLOW  (RULE-09)  PASS  [expected ALLOW, engine said ALLOW; RPO 4h, target <= 24h]
+
+AT-06 6b  REQUEST  P-ITA via 'acct-ita'; ROL-ITA; RESTORE S7; approvers acct-gm + SVC-ITHELP
+        RULE-01   pass           account exists and is enabled
+        RULE-02   pass           named personal account, owner matches the requester
+        RULE-03   not-applicable S7 is not a sensitive-data system
+        RULE-04   pass           grant ADMIN via BK-03 covers RESTORE
+        RULE-05   not-applicable grant is not clinic-scoped
+        RULE-06   not-applicable request does not open clinical content
+        RULE-07   pass           network zone 'staff' is permitted for this resource
+        RULE-08   deny           approver(s) SVC-ITHELP are shared or service accounts, not people; BK-03 needs two people
+        DECISION DENY   (RULE-08)  PASS  [expected DENY, engine said DENY]
+
+  AT-06 VERDICT: PASS - Two-person restore: one person cannot restore the clinic's data
+
+==============================================================================
+SUMMARY
+  baseline   AT-01:FAIL  AT-02:FAIL  AT-03:FAIL  AT-04:FAIL  AT-05:PASS  AT-06:FAIL
+  target_v1  AT-01:PASS  AT-02:PASS  AT-03:PASS  AT-04:PASS  AT-05:PASS  AT-06:FAIL
+  target_v2  AT-01:PASS  AT-02:PASS  AT-03:PASS  AT-04:PASS  AT-05:PASS  AT-06:PASS
+  failures: 6
+==============================================================================

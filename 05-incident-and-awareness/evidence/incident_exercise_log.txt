@@ -1,0 +1,200 @@
+==============================================================================
+NileCare Clinics - Stage 5 incident exercise (simulated tabletop)
+Scenario: patient-data breach through a shared reception credential
+Model: _build/incident_model.py
+No real system, no real patient and no real staff member is involved.
+The clock below is the exercise clock, not a wall clock (AS-26).
+==============================================================================
+
+Exercise played by: Ahmed Mohamed Elsayed (240100910), Kareem Diaa Helal (240100828)
+Scenario date: 2026-11-17  |  awareness T+0: 2026-11-17 09:05 +0200
+
+------------------------------------------------------------------------------
+TIMELINE
+------------------------------------------------------------------------------
+2026-11-17 08:40  Signal    Nile Health Insurance, claims desk
+          E-mails the Accountant asking why claim 11842 (patient file 11842)
+          arrived on 16 November with no invoice attached.
+          evidence: Insurer e-mail (fictional)
+
+2026-11-17 09:05  Detect    Accountant
+          Recognises the claim reference as one she did not submit.
+          Telephones the General Manager. The 72-hour awareness clock starts
+          here.
+          evidence: Incident log, entry 1 (T+0)
+
+2026-11-17 09:20  Triage    General Manager
+          Declares a suspected personal-data breach, opens a written
+          incident log, and asks the IT Administrator for three things: the
+          mailbox rules, the EHR audit trail and the NAS permission list.
+          evidence: Incident log, entry 2
+
+2026-11-17 09:35  Triage    IT Administrator
+          Finds an external forwarding rule on the 'frontdesk' mailbox,
+          created on 14 November at 22:13 and forwarding to a free webmail
+          address. No MFA on the account, and no alert fired when the rule
+          was created.
+          evidence: Mailbox rule export; incident log, entry 3
+
+2026-11-17 09:50  Scope     IT Administrator
+          The EHR audit trail shows 38 distinct patient records opened
+          between 15 November 21:40 and 16 November 04:10 from two addresses
+          outside Egypt, all under the shared 'frontdesk' login.
+          evidence: EHR audit extract, 41 lines; incident log, entry 4
+
+2026-11-17 10:15  Contain   IT Administrator with General Manager
+          Disables 'frontdesk'; enables MFA on S1 and S5; resets the seven
+          reception passwords and reissues them in person; removes the
+          forwarding rule; changes the guest Wi-Fi key.
+          evidence: Configuration change record; password reissue sheet
+
+2026-11-17 10:40  Scope     Accountant
+          Confirms two claim files were sent out: one to the insurer's real
+          claims address on 16 November, one to the webmail address. NAS
+          permissions checked: the shared account never reached S6.
+          evidence: Sent-items list; NAS permission export
+
+2026-11-17 11:05  Decide    General Manager with Operations Manager
+          Decides to notify the Personal Data Protection Center, the insurer
+          and the 38 patients. No DPO is appointed, so the notification will
+          name the General Manager as interim contact.
+          evidence: Decision minute; PDPL Article 8 and Action A-2
+
+2026-11-17 12:10  Decide    General Manager
+          Three records are found altered: an appointment cancelled, an
+          allergy field cleared and a result note deleted. The live record
+          is wrong, so a restore is required.
+          evidence: EHR change report; incident log, entry 7
+
+2026-11-17 13:00  Recover   IT Administrator, alone
+          Starts a restore from the weekly USB drive, whose last export is
+          Friday 13 November 23:00. No witness is present and the console
+          accepts a single administrator login.
+          evidence: Restore console session 1
+
+2026-11-17 14:35  Recover   IT Administrator with General Manager
+          Abandons the restore: the recovery point is 81 h 40 min old
+          against a 24-hour target, and restoring it would discard four days
+          of appointments and results. Nothing in the clinic can supply a
+          second approver for the console.
+          evidence: Restore console session 1, closed; incident log, entry 9
+
+2026-11-17 14:50  Recover   General Manager
+          Opens a MediCore support ticket asking for point-in-time recovery.
+          The contract has no breach-notification time and no recovery
+          commitment (Action A-4).
+          evidence: Vendor ticket MC-4471
+
+2026-11-17 16:20  Recover   MediCore support
+          Offers point-in-time recovery to Sunday 15 November 23:00 into a
+          staging tenant. The recovery point is 33 h 40 min, still above the
+          24-hour target.
+          evidence: Vendor ticket MC-4471, reply
+
+2026-11-17 17:05  Recover   General Manager with Operations Manager
+          Two people approve the vendor restore and the IT Administrator
+          runs it. This is the first moment in the incident when the
+          two-person rule is operable.
+          evidence: Restore approval record, two signatures
+
+2026-11-17 18:50  Recover   Medical Lead
+          Three records restored and re-keyed. The Medical Lead checks each
+          against the paper file and signs. Recovery took 6 h 40 min from
+          the restore decision against a 4-hour target.
+          evidence: Restore record BK-04; Medical Lead signature
+
+2026-11-18 09:15  Notify    General Manager
+          Breach notification sent to the Personal Data Protection Center:
+          nature of the breach, interim contact, 38 patients, categories of
+          data, likely consequences and measures taken.
+          evidence: Notification e-mail with time stamp; draft in Appendix A
+
+2026-11-18 09:30  Notify    Accountant
+          The insurer's claims desk and the other two payers are told; the
+          fraudulent claim is withdrawn and flagged in the claim log.
+          evidence: Claim log entry; insurer acknowledgement
+
+2026-11-18 11:00  Notify    Clinic Supervisors
+          The 38 patients are telephoned from a written script, then written
+          to on 19 November. Two could not be reached by telephone.
+          evidence: Call sheet; letter template
+
+2026-11-19 10:00  Review    Ahmed and Kareem (playing all roles)
+          Lessons-learned meeting: five findings recorded, two new actions
+          agreed (A-5, A-6) and three clause changes proposed.
+          evidence: This document, sections 8 and 9
+
+------------------------------------------------------------------------------
+CLOCK, AS COMPUTED FROM THE TIMELINE
+------------------------------------------------------------------------------
+  first unauthorised record view   2026-11-15 21:40
+  awareness (T+0)                  2026-11-17 09:05
+  dwell time, first access to awareness   35 h 25 min
+  dwell time, last access to awareness    28 h 55 min
+  containment                      2026-11-17 10:15  (1 h 10 min after awareness)
+  notification to the Center       2026-11-18 09:15  (24 h 10 min after awareness, limit 72 h)
+  recovery point, USB copy         81 h 40 min old (target 24 h)
+  recovery point, vendor PITR      33 h 40 min old (target 24 h)
+  recovery time, decision to verified records  6 h 40 min (target 4 h)
+  first restore attempt lasted     1 h 35 min and was abandoned
+  patients in scope 38; records altered 3; claim files sent out 2; forwarding rules found 1
+
+------------------------------------------------------------------------------
+CHECKS AGAINST THE STAGE 3 TARGETS
+------------------------------------------------------------------------------
+  [PASS]  PDPL Article 7: notify within 72 hours of awareness
+          notified after 24 h 10 min
+  [FAIL]  BK-02: recovery point no older than 24 hours
+          USB 81 h 40 min, vendor point-in-time 33 h 40 min
+  [FAIL]  BK-03: restore completed within four working hours
+          restore decision to verified records 6 h 40 min
+  [PASS]  BK-03: two different people approve the restore
+          not met on the first attempt (single administrator); met at 17:05 by the GM and the Operations Manager
+  [FAIL]  DA-08: the notification states the DPO's details
+          no DPO is appointed, so the General Manager signed as interim contact (Action A-2)
+  [FAIL]  DA-07: forwarding rules are reviewed before they can be abused
+          the rule was created on 14 November at 22:13; the next monthly review was due on 1 December, seventeen days after the rule appeared
+  [PASS]  DA-08: every action is logged with a time and an owner
+          nineteen entries, each with a time, an actor and the artefact it produced
+
+VERDICT: 3 of 7 checks met. 4 not met, reported as findings rather than repaired in the narrative.
+
+------------------------------------------------------------------------------
+FINDINGS
+------------------------------------------------------------------------------
+F-1  The credential was shared, so the audit trail named a desk, not a person
+     All 38 record views are attributed to 'frontdesk'. The clinic can say
+     which desk was used and cannot say who was sitting at it. The account
+     had no second factor, so a password taken from the desk was enough.
+     R1 | AC-01, AC-04 | O1 | AT-02, AT-03 | KPI-01, KPI-02 | O1 (already budgeted) | IT Administrator
+
+F-2  Detection depended on a third party, 35 hours after the first record was opened
+     The first unauthorised view was at 21:40 on 15 November; the clinic
+     learned of it from the insurer at 08:40 on 17 November. The monthly
+     mailbox-rule review (DA-07) would have found the forwarding rule no
+     earlier than 1 December.
+     R5 | DA-07, AC-06 | O1 | AT-03 | KPI-05 | A-5 (new, EGP 0) | IT Administrator
+
+F-3  The restore failed the first time, and then missed both targets
+     The only copy was four days old and one person could run the console
+     alone. The vendor's point-in-time recovery was better but still
+     outside the 24-hour recovery point, and the restore took 6 h 40 min
+     against a 4-hour target.
+     R7 | BK-01, BK-02, BK-03 | O3 | AT-06 | KPI-06 | O3 (already budgeted) | IT Administrator
+
+F-4  The notification named an interim contact because there is no DPO
+     PDPL Article 7 requires the DPO's details in the notification. The
+     clinic has no appointed or registered DPO, so the General Manager
+     signed as interim contact and the notification says so.
+     R1, R4 | DA-08 | Procedure | none | KPI-04 | A-2 (open since Stage 3) | General Manager
+
+F-5  The scope could be stated, but not confidently
+     38 records is a count of sessions the audit trail attributes to one
+     shared account. It is the best number available and it is a floor, not
+     a ceiling: a view that did not open a record, or a record printed from
+     an already-open session, is invisible in the log.
+     R1 | AC-06, DA-08 | Procedure | AT-01 | KPI-01 | A-6 (new, EGP 0) | General Manager
+
+==============================================================================
+End of log. Every figure in the Stage 5 report is copied from this file.
+==============================================================================
