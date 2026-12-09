@@ -919,7 +919,7 @@ footer{border-top:1px solid var(--surface-2);padding:var(--s600) 0 var(--s700)}
         </article>
         <article class="card">
           <h3 class="q title-2">What do the prices include?</h3>
-          <p class="a body-6">Estimated 2026 Egyptian market prices, implementation only, with no staff time counted. A 40% rise still fits the envelope if the reserve is used and O5 is deferred.</p>
+          <p class="a body-6">Estimated 2026 Egyptian market prices, implementation only, with no staff time counted. The 1,800 reserve absorbs a price rise of about 6.4%. A 40% rise would take the package to about 39,500, over the envelope even with O5 deferred, so the plan would be re-scoped, not funded as is.</p>
         </article>
         <article class="card">
           <h3 class="q title-2">What can this dashboard not tell you?</h3>
@@ -1007,7 +1007,7 @@ footer{border-top:1px solid var(--surface-2);padding:var(--s600) 0 var(--s700)}
 
       <div class="note" style="margin-top:var(--s300)">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3.4M8 10.6v.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        <p class="caption-2">AT-05 passes in every run because R3 is not an access fault: LabLink files on name and date of birth, so no permission change fixes it and POL-05 is the only thing that does. AT-06 failed twice, and the second failure is the useful one: two people could not approve a restore because only the requester held a console login. Rule 08 version 1.1 now refuses a service account as an approver, and refuses the requester as their own approver.</p>
+        <p class="caption-2">AT-05 passes in every run because R3 is not an access fault: LabLink files on name and date of birth, so no permission change fixes it and POL-05 is the only thing that does. AT-06 failed twice, and the second failure is the useful one. In the first design run RULE-08 v1.0 counted approver entries, so a restore approved by the General Manager and the IT helpdesk mailbox (SVC-ITHELP, which the IT Administrator controls) was allowed: two strings, one person. Rule 08 version 1.1 resolves each approver to a person, refuses shared and service accounts and the requester, and requires two different people.</p>
       </div>
     </div>
   </section>
@@ -1045,7 +1045,7 @@ footer{border-top:1px solid var(--surface-2);padding:var(--s600) 0 var(--s700)}
         <div><span class="caption-5 dim">LOG ENTRIES</span><span class="v">19</span></div>
         <div><span class="caption-5 dim">CHECKS RUN</span><span class="v">7</span></div>
         <div><span class="caption-5 dim">CHECKS MET</span><span class="v">3</span></div>
-        <div><span class="caption-5 dim">AMENDMENTS RAISED</span><span class="v">6, at EGP 0</span></div>
+        <div><span class="caption-5 dim">AMENDMENTS + ACTIONS</span><span class="v">4 + 2, at EGP 0</span></div>
       </div>
 
       <div class="cards reveal" style="margin-top:var(--s400)">
@@ -1126,7 +1126,7 @@ footer{border-top:1px solid var(--surface-2);padding:var(--s600) 0 var(--s700)}
         <div class="rail-step is-done"><span class="n caption-4">02 · STAGE 2</span><span class="v">What hurts, what do we buy?</span><p class="d body-6">8 scored risks, EGP 1,153,000 of annual exposure, 5 options at EGP 28,200, one decision tree.</p></div>
         <div class="rail-step is-done"><span class="n caption-4">03 · STAGE 3</span><span class="v">What are the rules?</span><p class="d body-6">5 policies, 10 standards, 43 clauses, 15 RACI rows, 10 KPIs, 16 PDPL obligations mapped.</p></div>
         <div class="rail-step is-done"><span class="n caption-4">04 · STAGE 4</span><span class="v">Do the rules hold?</span><p class="d body-6">80 access pairs, 9 decision rules, 6 tests run 3 times: 1 of 6 pass, then 5, then 6.</p></div>
-        <div class="rail-step is-done"><span class="n caption-4">05 · STAGE 5</span><span class="v">What happens when it fails?</span><p class="d body-6">19 clock entries, 7 checks and 3 met, 5 findings carried forward, 6 amendments at EGP 0.</p></div>
+        <div class="rail-step is-done"><span class="n caption-4">05 · STAGE 5</span><span class="v">What happens when it fails?</span><p class="d body-6">19 clock entries, 7 checks and 3 met, 5 findings carried forward, 4 amendments and 2 actions at EGP 0.</p></div>
         <div class="rail-step is-done"><span class="n caption-4">06 · STAGE 6</span><span class="v">What does it add up to?</span><p class="d body-6">5 findings, 13 roadmap moves to June 2027, 11 KPIs, one consolidated report.</p></div>
       </div>
 
@@ -1198,7 +1198,7 @@ footer{border-top:1px solid var(--surface-2);padding:var(--s600) 0 var(--s700)}
           </div>
           <div class="panel">
             <p class="title-4">What it will not do</p>
-            <p class="body-6 muted" style="margin-top:var(--s75)">It will not price a control, invent an incident or move a score. If an answer is not in the Stage 2 pack it says so and names the stage that owns it.</p>
+            <p class="body-6 muted" style="margin-top:var(--s75)">It will not price a control, invent an incident or move a score. If an answer is not in the six stage pack it says so instead of guessing.</p>
           </div>
         </aside>
       </div>
@@ -1612,8 +1612,8 @@ Residual is never zero: a control reduces the chance or the impact, it does not 
 
 STAGES 3 TO 6
 Stage 3, policies: five documents POL-01 to POL-05 holding ten standards and 43 clauses. POL-01 Access control answers R1, R5, R6, R8. POL-02 Data, email and records answers R4, R5, R6. POL-03 Backup and recovery answers R2, R7. POL-04 Network and endpoint answers R2, R6, R8. POL-05 Clinical data integrity answers R3 and buys nothing. Also a 15 row RACI across 8 roles, 10 KPIs, and 16 PDPL 151/2020 obligations mapped: 1 met, 4 partial, 9 gap, 2 unverified. Four management actions: A-1 licence application, fee to verify; A-2 appoint and register a DPO from existing staff; A-3 write the record of processing; A-4 read the MediCore contract. Stage 3 adds assumptions AS-19 to AS-23.
-Stage 4, access tests: 10 roles by 8 resources gives 80 access pairs, settled as 43 grants and 11 explicit denials, checked by 9 decision rules. Six tests AT-01 to AT-06 run three times: baseline 1 of 6 pass, target v1 5 of 6, target v2 6 of 6. AT-05 passes in every run because R3 is not an access fault. AT-06 failed in v1 because only the requester held a console login; rule 08 version 1.1 refuses a service account as an approver and forbids self approval.
-Stage 5, incident exercise: tabletop on 17 November 2026, 19 log entries, 7 checks, 3 met: notification inside 72 hours, two different people approving the restore, every action logged. 38 records opened under frontdesk from 15 November 21:40; awareness at 09:05 on 17 November, a dwell of 35 h 25 min; contained 1 h 10 min after awareness; notified 24 h 10 min after awareness. The weekly USB copy was 81 h 40 min old, the vendor copy 33 h 40 min, the restore took 6 h 40 min against a 4 hour target. Six amendments at EGP 0: AM-1 a second approver who can authorise the action, AM-2 a weekly forwarding rule review, AM-3 a notification template, AM-4 KPI-11 quiz pass rate, A-5 switch on alerting the licence already includes, A-6 write the runbook and call tree. Awareness is a 10 question quiz with a pass mark of 8 and a five rule A3 poster.
+Stage 4, access tests: 10 roles by 8 resources gives 80 access pairs, settled as 43 grants and 11 explicit denials, checked by 9 decision rules. Six tests AT-01 to AT-06 run three times: baseline 1 of 6 pass, target v1 5 of 6, target v2 6 of 6. AT-05 passes in every run because R3 is not an access fault. AT-06 case 6b failed in v1 because RULE-08 v1.0 counted approver entries, so the General Manager plus the SVC-ITHELP shared mailbox (controlled by the requester) counted as two approvers; rule 08 version 1.1 resolves approvers to people, refuses shared and service accounts and the requester, and requires two different people.
+Stage 5, incident exercise: tabletop on 17 November 2026, 19 log entries, 7 checks, 3 met: notification inside 72 hours, two different people approving the restore, every action logged. 38 records opened under frontdesk from 15 November 21:40; awareness at 09:05 on 17 November, a dwell of 35 h 25 min; contained 1 h 10 min after awareness; notified 24 h 10 min after awareness. The weekly USB copy was 81 h 40 min old, the vendor copy 33 h 40 min, the restore took 6 h 40 min against a 4 hour target. Four amendments at EGP 0: AM-1 a second approver who can authorise the action, AM-2 a weekly forwarding rule review, AM-3 a notification template, AM-4 KPI-11 quiz pass rate. Two further actions at EGP 0: A-5 switch on alerting the licence already includes, A-6 write the runbook and call tree. Awareness is a 10 question quiz with a pass mark of 8 and a five rule A3 poster.
 Stage 6, final report: 5 findings. F-1 the audit trail names a desk not a person, fixed by O1. F-2 detection came from a third party after 35 h 25 min, fixed by A-5 at EGP 0. F-3 the restore failed and missed both targets, fixed by O3. F-4 the notification had no DPO, fixed by A-2. F-5 the scope can be stated but not defended to the record, fixed by A-6. 13 roadmap moves from December 2026 to June 2027 in three lanes: governance, controls, measurement. 11 KPIs.
 Deliverables: folders 01 to 06 hold Stages 1 to 6 as Word, Excel and PowerPoint, and Phase1_Presentation holds the 18 slide deck, the briefing notes and this dashboard.`;
 
@@ -1673,7 +1673,7 @@ Deliverables: folders 01 to 06 hold Stages 1 to 6 as Word, Excel and PowerPoint,
     if (ask.key){
       var remembered = !!storeGet("localStorage", KEY_NAME);
       keyState.textContent = "Key stored in this " + (remembered ? "browser" : "tab") + ", ending " + ask.key.slice(-4) + ".";
-      askStatus.textContent = "Ready. Answers come from the Stage 2 pack.";
+      askStatus.textContent = "Ready. Answers come from the six stage pack.";
     } else {
       keyState.textContent = "No key stored.";
       askStatus.textContent = "No key yet. The page works without one.";
@@ -1681,7 +1681,7 @@ Deliverables: folders 01 to 06 hold Stages 1 to 6 as Word, Excel and PowerPoint,
   }
 
   function greeting(){
-    addMsg("ai", "Ask about any risk, option or figure on this page. I answer only from the Stage 2 pack, and I will say when a question belongs to another stage.");
+    addMsg("ai", "Ask about any risk, option, policy, test or finding on this page. I answer only from the six stage pack, and I will say when a question is outside it.");
     if (!ask.key) addMsg("sys", "No key stored yet. Every figure is on the page without one; the chat needs a Gemini key from the panel beside it.");
   }
 
@@ -1729,7 +1729,7 @@ Deliverables: folders 01 to 06 hold Stages 1 to 6 as Word, Excel and PowerPoint,
       var text = (parts || []).map(function(p){ return p.text || ""; }).join("").trim();
       if (text) return text;
       var why = (data.promptFeedback && data.promptFeedback.blockReason) || (cand && cand.finishReason);
-      if (why) throw new Error("Gemini stopped without an answer (" + why + "). Try a shorter question about the register.");
+      if (why) throw new Error("Gemini stopped without an answer (" + why + "). Try a shorter question about the pack.");
       throw new Error("Gemini returned an empty answer. Ask again, or rephrase the question.");
     });
   }

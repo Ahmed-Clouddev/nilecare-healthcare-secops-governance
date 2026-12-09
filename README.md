@@ -15,7 +15,7 @@
 
 ## Overview
 
-NileCare Clinics is a fictional two site clinic group with 38 staff, a shared EHR, a flat network and a backup that has never been restored. This repository is the full Case B submission: the business case, the risk register, the budget decision, the policies, the access model and tests, the incident exercise and the final report.
+NileCare Clinics is a fictional two site clinic group with 28 staff, a shared EHR, a flat network and a backup that has never been restored. This repository is the full Case B submission: the business case, the risk register, the budget decision, the policies, the access model and tests, the incident exercise and the final report.
 
 Every figure in the pack comes from one chain of arithmetic and is reused unchanged from stage to stage, so a reader can follow a single number from an asset value to a board decision.
 
@@ -32,7 +32,7 @@ Every figure in the pack comes from one chain of arithmetic and is reused unchan
 | Stage 5 — Incident and awareness | [05-incident-and-awareness](05-incident-and-awareness) | DOCX, poster, log |
 | Stage 6 — Final report and roadmap | [06-final-report](06-final-report) | DOCX, PPTX |
 
-Open the dashboard by downloading the file and double clicking it. There is no build step, no CDN and no network call, so it renders the same on a laptop, a phone or a locked down machine.
+Open the dashboard by downloading the file and double clicking it. There is no build step and no CDN. The only network call is the optional Gemini question panel; everything else renders offline, the same on a laptop, a phone or a locked down machine.
 
 ## The numbers
 
@@ -67,9 +67,21 @@ The eight risks are priced individually, so the total is auditable rather than a
 
 **Stage 4 — Access model and tests.** Ten roles against eight resources, 80 pairs, 43 grants, 11 denials and nine rules, plus six access tests that take the model from 1 of 6 to 6 of 6.
 
-**Stage 5 — Incident and awareness.** A dated ransomware exercise against the 17 November 2026 clock: 35 h 25 min dwell time, 1 h 10 min containment, 24 h 10 min to notify. Includes the exercise log, six policy amendments at zero cost, an awareness quiz and an A3 staff poster.
+**Stage 5 — Incident and awareness.** A dated tabletop exercise against the 17 November 2026 clock: the shared reception login is abused and a mailbox forwarding rule leaks claims (deliberately not a ransomware scenario). 35 h 25 min dwell time, 1 h 10 min containment, 24 h 10 min to notify, 3 of 7 checks met. Includes the exercise log, four policy amendments (AM-1 to AM-4) and two actions (A-5, A-6) at zero cost, an awareness quiz and an A3 staff poster.
 
 **Stage 6 — Final report.** The narrative report, the slide deck for the panel, the question and answer preparation, the evidence chain and the 13 move roadmap with 11 KPIs.
+
+## Additions to close the brief's checklist
+
+These files fill brief requirements the six stage documents did not yet cover. They reuse the pack's IDs unchanged.
+
+| Brief step | File |
+| --- | --- |
+| Step 6: one organisation-wide policy and one procedure | [POL-00 Information Security Policy](03-policies-and-compliance/POL-00-information-security-policy.md), [PROC-01 Two-person restore](03-policies-and-compliance/PROC-01-two-person-restore-procedure.md) |
+| Step 7: ISO 27001, NIST CSF 2.0 and COBIT 2019 mapping | [Framework mapping](03-policies-and-compliance/framework-mapping-nist-iso-cobit.md) |
+| Step 10 and report section 07: PAP/PIP/PDP/PEP, RBAC and ABAC, logic rules | [Authorisation architecture](04-access-and-tests/authorization-architecture.md) |
+| Step 11: Detect, Contain, Investigate, Recover, Learn | [Incident phase mapping](05-incident-and-awareness/incident-phase-mapping.md) |
+| Report sections 09–10: references and contribution log | [References](06-final-report/references.md), [Contribution log](06-final-report/contribution-log.md) |
 
 ## The dashboard
 
